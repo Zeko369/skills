@@ -1,6 +1,6 @@
 ---
 name: multi-agent-review
-description: Review code changes, plans, or technical documents with independent Codex, Claude Code, and Cursor reviewers, using T3 Code orchestration when available and agent CLIs otherwise. Reconcile evidence and deliver an HTML report. Use when multiple agents or a cross-model review are requested.
+description: Review code changes, plans, or technical documents with independent Codex, Claude Code, Antigravity, and Grok Build reviewers. Use T3 Code or the matching agent CLIs, reconcile the evidence, and deliver an HTML report. Use when multiple agents or a cross-model review are requested.
 ---
 
 # Multi-agent review
@@ -9,15 +9,16 @@ Coordinate independent reviews, verify their claims, and deliver a readable HTML
 
 ## Review team
 
-Use these requested defaults, verified against the T3 live catalog on **2026-10-04**. Refresh capabilities each run; this is a preset, not a claim that model availability never changes.
+Use these requested defaults. Check T3 and CLI capabilities each run to confirm the same harness, model, and effort are available.
 
 | Harness | Model | T3 option | CLI selection |
 | --- | --- | --- | --- |
 | Codex | `gpt-6.1-sol` | `reasoningEffort: xhigh` | `-m gpt-6.1-sol -c 'model_reasoning_effort="xhigh"'` |
 | Claude Code | `claude-opus-5-5` | `effort: xhigh` | `--model claude-opus-5-5 --effort xhigh` |
-| Cursor Agent | `grok-4.7` | `reasoning_effort: xhigh` | `--model grok-4.7-xhigh` when listed by `cursor-agent models` |
+| Antigravity CLI | `gemini-4-neon` | `thought_level: xhigh` | `agy --model gemini-4-neon-xhigh` |
+| Grok Build | `grok-4.7` | Resolve from a Grok Build provider if present | `grok --model grok-4.7 --reasoning-effort xhigh` |
 
-Grok is the model name; use the **Cursor** harness for that reviewer, not the standalone Grok CLI. Never silently replace a requested model, reduce its effort, or enable a paid fast tier. Honor explicit user changes to this team. If a requested reviewer is unavailable, continue the available work, record the gap, and ask about alternatives only if needed. A failed reviewer is not a clean review.
+Select providers by harness as well as model. Use Antigravity for Gemini 4 Neon and Grok Build for Grok 4.7, even when Cursor lists those same models. Never silently replace a requested harness or model, reduce its effort, or enable a paid fast tier. Honor explicit user changes to this team. If a requested reviewer is unavailable, continue the available work, record the gap, and ask about alternatives only if needed.
 
 ## Establish one review target
 
@@ -34,8 +35,8 @@ Record the manifest's exact hash algorithm and symlink representation, or provid
 ## Choose execution per reviewer
 
 1. Discover `orchestrator_capabilities`, `delegate_task`, `task_status`, and `task_cancel` (tool names may have an MCP prefix). When tools may be attached lazily, make one bounded direct capabilities call before treating T3 as absent. A T3 ACP transport may also be available; see [T3 orchestration](references/t3.md).
-2. With usable T3 V2 capabilities, resolve provider instance, exact model, and option IDs from the live catalog. This skill explicitly requests **T3-owned delegation for every reviewer**, including the coordinator's own provider/harness. Always use a separate `delegate_task`; do not use native Claude subagents or Codex `spawn_agent` even when they support the requested model. For example, a Claude coordinator delegates a fresh Claude reviewer through T3 just as it delegates Codex. Never create ordinary top-level threads for reviewers; a user-requested top-level coordinator thread is a separate workflow.
-3. Without a usable T3 route for a reviewer, use its installed CLI as described in [CLI fallback](references/cli.md). A mixed run is valid: two T3 reviewers and one Cursor CLI reviewer. Do not start a fallback while the original task is still running or its launch outcome is unknown; resolve or cancel it first.
+2. With usable T3 V2 capabilities for the requested harness, resolve provider instance, exact model, and option IDs from the live catalog. Use a separate **T3-owned `delegate_task`** for each reviewer routed through T3, including the coordinator's own provider. Do not use native subagents or create top-level threads for reviewers.
+3. Use the matching installed CLI as described in [CLI execution](references/cli.md) when running outside T3 or when the requested harness has no T3 route. For example, T3 can run Codex, Claude Code, and Antigravity while the `grok` CLI runs Grok Build. Resolve or cancel any uncertain launch before starting another run for the same reviewer.
 
 Record the requested and actual model/effort, transport, task/process ID, round, completion state, and limitations for every reviewer. If runtime metadata cannot confirm the model, say it was requested, not independently confirmed.
 

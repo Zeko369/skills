@@ -40,9 +40,9 @@ Existing links immediately point at updated files. Rerunning installation adds n
 
 ### multi-agent-review
 
-Independent reviews by Codex, Claude Code, and Cursor, reconciled into a standalone HTML report. In T3 Code it requests app-owned delegation for every reviewer, including the coordinator's own harness. Outside T3, or when a provider's T3 route is unavailable, it uses the matching installed CLI.
+Independent reviews by Codex, Claude Code, Antigravity, and Grok Build, reconciled into a standalone HTML report. The skill uses T3 delegation for matching providers and the installed CLI for a harness without a T3 route.
 
-Requested defaults: GPT-6.1 Sol / xhigh, Claude Opus 5.5 / xhigh, and Cursor Grok 4.7 / xhigh. The skill refreshes capabilities before each run and records unavailable models rather than silently substituting them.
+The defaults are GPT-6.1 Sol in Codex, Claude Opus 5.5 in Claude Code, Gemini 4 Neon in Antigravity, and Grok 4.7 in Grok Build, all at `xhigh`. The skill checks the live catalogs before each run and records coverage gaps when a preset is unavailable.
 
 Invoke `$multi-agent-review` in Codex or `/multi-agent-review` in Claude Code/Cursor, or ask the agent to use the skill to review a PR, branch, working tree, plan, or document. Reviewers do not implement fixes or publish comments unless separately requested.
 

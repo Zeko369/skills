@@ -1,13 +1,13 @@
 {
-  "title": "Three perspectives. One evidence trail.",
+  "title": "Multi-agent review setup",
   "verdict": "Example only — no review has been run for this page.",
-  "summary": "A portable skill for independent Codex, Claude, and Cursor reviews. It selects a live T3 route when possible, falls back to the matching CLI, and turns findings and disagreements into this offline HTML report.",
+  "summary": "Example reviewer roster and report structure for the multi-agent-review skill.",
   "status": "setup",
-  "generated_at": "2026-10-06",
+  "generated_at": "2026-12-07",
   "target": {
     "Artifact": "multi-agent-review skill",
     "Scope": "Illustrative setup page; replace this data with actual review evidence.",
-    "Default team": "Codex, Claude Code, and Cursor",
+    "Default team": "Codex, Claude Code, Antigravity, and Grok Build",
     "Rounds": "One independent pass and at most one targeted follow-up",
     "Output": "Standalone HTML with findings, provenance, and coverage gaps"
   },
@@ -31,10 +31,19 @@
       "limitations": "No execution evidence in this example."
     },
     {
-      "name": "Cursor Agent",
-      "model": "grok-4.7 / CLI: grok-4.7-xhigh",
+      "name": "Antigravity",
+      "model": "gemini-4-neon",
       "effort": "xhigh",
-      "transport": "T3 child task / matching CLI fallback",
+      "transport": "T3 Antigravity child task / agy CLI",
+      "status": "not_run",
+      "provenance": "Requested preset only. The direct CLI selects gemini-4-neon-xhigh.",
+      "limitations": "No execution evidence in this example."
+    },
+    {
+      "name": "Grok Build",
+      "model": "grok-4.7",
+      "effort": "xhigh",
+      "transport": "grok CLI",
       "status": "not_run",
       "provenance": "Requested preset only. Refresh the live provider/model catalog and distinguish requested settings from runtime-confirmed values.",
       "limitations": "No execution evidence in this example."
@@ -55,7 +64,7 @@
   "notes": [
     {
       "title": "Independent before collaborative",
-      "body": "Keep first-pass findings private to each reviewer. This reduces anchoring and gives the coordinator three independent attempts at finding the same classes of failure."
+      "body": "Keep first-pass findings private to each reviewer so each reviewer reaches an independent assessment."
     },
     {
       "title": "Evidence wins the disagreement",
@@ -76,8 +85,12 @@
       "url": "https://code.claude.com/docs/en/cli-reference"
     },
     {
-      "title": "Cursor CLI parameters",
-      "url": "https://cursor.com/docs/cli/reference/parameters"
+      "title": "Antigravity CLI headless mode",
+      "url": "https://antigravity.google/docs/cli/headless/"
+    },
+    {
+      "title": "Grok Build headless mode",
+      "url": "https://docs.grok.com/build/cli/headless-scripting"
     }
   ]
 }

@@ -1,5 +1,5 @@
 {
-  "title": "Idempotent payments stack — four PRs, three reviewers",
+  "title": "Idempotent payments stack — four PRs, four reviewers",
   "verdict": "Illustrative: hold #413 and #414 until the duplicate-charge race and retry key are fixed.",
   "summary": "Demo data for a stacked-PR review of a fictional repository. It shows how the report presents a PR hierarchy, per-PR findings, disagreements, and reviewer provenance. None of these findings describe real code.",
   "status": "setup",
@@ -93,16 +93,27 @@
       "output": "Illustrative reviewer output.\nF-001 P0 concurrent requests both reach the gateway\nF-002 P1 unique index omits merchant_id\nF-006 P2 retry exhaustion has no alert\nF-008 P2 runbook suggests manual deletes\nRound 2: disputes F-004 (ensure block releases 5xx rows)"
     },
     {
-      "name": "Cursor Agent",
-      "model": "grok-4.7 / CLI: grok-4.7-xhigh",
+      "name": "Antigravity",
+      "model": "gemini-4-neon",
       "effort": "xhigh",
-      "transport": "cursor-agent CLI fallback",
+      "transport": "T3 Antigravity delegate_task",
+      "status": "completed",
+      "run_id": "task-demo-antigravity-r1",
+      "round": "1",
+      "provenance": "Illustrative. Requested gemini-4-neon with thought_level xhigh.",
+      "output": "Illustrative reviewer output.\nF-005 P2 TTL cleanup deletes in-flight rows"
+    },
+    {
+      "name": "Grok Build",
+      "model": "grok-4.7",
+      "effort": "xhigh",
+      "transport": "grok CLI",
       "status": "completed",
       "run_id": "pid 48211",
       "round": "1",
       "provider_status": "round 2 timed out after 15 min; round 1 retained",
       "limitations": "Did not participate in the F-004 follow-up.",
-      "provenance": "Illustrative. T3 had no Cursor route in this example, so the matching CLI ran with the requested model id.",
+      "provenance": "Illustrative. The grok CLI ran with the requested model and effort.",
       "output": "Illustrative reviewer output.\nF-002 P1 keys collide across merchants\nF-003 P1 retry can capture a voided payment\nF-007 P2 fingerprint depends on JSON key order\nF-010 P3 double-scheduled retries (later rejected)\nF-012 P3 alert uses p50"
     }
   ],
@@ -136,7 +147,7 @@
       "evidence": "add_index :idempotency_keys, :key, unique: true",
       "recommendation": "Scope the unique index and all lookups to (merchant_id, key).",
       "confidence": "high",
-      "reviewers": ["Claude Code", "Cursor Agent"],
+      "reviewers": ["Claude Code", "Grok Build"],
       "decision": "Confirmed; every lookup in #413 also omits merchant_id."
     },
     {
@@ -152,8 +163,8 @@
       "evidence": "gateway.capture(payment.id, idempotency_key: SecureRandom.uuid)",
       "recommendation": "Derive the gateway key from the payment and attempt series (for example `capture:#{payment.id}`) and reuse it on every retry.",
       "confidence": "high",
-      "reviewers": ["Codex", "Claude Code", "Cursor Agent"],
-      "decision": "Confirmed; all three reviewers found it independently."
+      "reviewers": ["Codex", "Claude Code", "Grok Build"],
+      "decision": "Confirmed. Three reviewers found it independently."
     },
     {
       "id": "F-003",
@@ -168,7 +179,7 @@
       "evidence": "def perform(payment_id, attempt)\n  payment = Payment.find(payment_id)   # loaded once before sleep_for(attempt)\n  sleep_for(attempt)\n  capture!(payment)",
       "recommendation": "Reload with a row lock after the backoff and skip unless the payment is still `authorized`.",
       "confidence": "medium",
-      "reviewers": ["Cursor Agent"],
+      "reviewers": ["Grok Build"],
       "decision": "Plausible from inspection; whether the gateway rejects captures on voided authorizations is unverified.",
       "validation": "No gateway sandbox run. Needs a check against the gateway's void semantics."
     },
@@ -187,7 +198,7 @@
       "confidence": "medium",
       "reviewers": ["Codex"],
       "decision": "Disputed. The ensure block releases rows on normal 5xx returns, but not when the process is killed mid-request; then the `processing` row never expires.",
-      "validation": "Round 2: Claude Code disagreed, Cursor timed out. Needs a crash-injection test."
+      "validation": "Claude Code disagreed and Grok Build timed out in round 2. A crash-injection test is still needed."
     },
     {
       "id": "F-005",
@@ -202,7 +213,7 @@
       "evidence": "IdempotencyKey.where('created_at < ?', 24.hours.ago).delete_all",
       "recommendation": "Only expire rows in a terminal state, and alert on rows stuck in `processing`.",
       "confidence": "high",
-      "reviewers": ["Codex"],
+      "reviewers": ["Codex", "Antigravity"],
       "decision": "Confirmed; the problem appears only when #412 and #413 are combined."
     },
     {
@@ -234,7 +245,7 @@
       "evidence": "Digest::SHA256.hexdigest(request.raw_post)",
       "recommendation": "Fingerprint a canonicalized parsed body, or document byte-identical retries as a requirement.",
       "confidence": "medium",
-      "reviewers": ["Cursor Agent"],
+      "reviewers": ["Grok Build"],
       "decision": "Likely real; impact depends on which SDKs reorder keys.",
       "validation": "Not exercised against the official client SDKs."
     },
@@ -283,7 +294,7 @@
       "evidence": "alert: payments_gateway_latency_p50 > 2s for 5m",
       "recommendation": "Alert on p99 (or the client timeout budget) instead.",
       "confidence": "low",
-      "reviewers": ["Cursor Agent"],
+      "reviewers": ["Grok Build"],
       "decision": "Unvalidated; the alert definition lives outside this repository.",
       "validation": "The alerting repository was not in scope."
     },
@@ -296,11 +307,11 @@
       "tags": ["concurrency"],
       "location": "app/workers/capture_retry_worker.rb:3",
       "trigger": "A capture raises inside perform.",
-      "impact": "Cursor Agent: the queue's automatic retry and the custom backoff would both enqueue a retry.",
+      "impact": "Grok Build reported that the queue's automatic retry and the custom backoff would both enqueue a retry.",
       "evidence": "ApplicationWorker sets `sidekiq_options retry: false`; CaptureRetryWorker inherits it.",
       "recommendation": "None required.",
       "confidence": "high",
-      "reviewers": ["Cursor Agent"],
+      "reviewers": ["Grok Build"],
       "decision": "Rejected: the base class disables built-in retries, and Codex and Claude Code agreed in round 2."
     },
     {
@@ -327,7 +338,7 @@
   ],
   "gaps": [
     "Demo data: every finding, check, and reviewer run on this page is illustrative.",
-    "Cursor Agent did not complete the targeted round 2, so F-004 has two of three reviewer opinions.",
+    "Grok Build timed out during the targeted follow-up for F-004.",
     "Alert definitions for F-012 live in a separate repository that was not reviewed."
   ],
   "next_steps": [
