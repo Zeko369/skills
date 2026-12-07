@@ -14,7 +14,7 @@ grok --help
 grok models
 ```
 
-Use the named binaries directly. For Codex and Claude Code, resolve exact model IDs from the live T3 catalog or current model documentation. Antigravity lists Gemini 4 Neon at `xhigh` as `gemini-4-neon-xhigh`. Grok Build lists the base ID `grok-4.7` and takes effort separately via `--reasoning-effort`. Use the intended CLI account for the review and record a coverage gap if the harness, model, or effort is unavailable.
+Use the named binaries directly. For Codex and Claude Code, resolve exact model IDs from the live T3 catalog or current model documentation. Antigravity lists Gemini 4 Neon at `high` as `gemini-4-neon-high`. Grok Build lists the base ID `grok-4.7` and takes effort separately via `--reasoning-effort`. Use the intended CLI account for the review and record a coverage gap if the harness, model, or effort is unavailable.
 
 ## Concrete invocations
 
@@ -50,7 +50,7 @@ Keep the explicit review task in stdin; plan mode does not mean the desired outp
 Run with the process working directory set to `review_workspace`.
 
 ```sh
-agy --model gemini-4-neon-xhigh --mode plan --add-dir "$review_run" \
+agy --model gemini-4-neon-high --mode plan --add-dir "$review_run" \
   --output-format json --print \
   "Independently review the target described in $review_run/brief.txt. Read that file first; it contains scope and output requirements. Do not edit files or launch other agents." \
   > "$review_run/antigravity.result.json" 2> "$review_run/antigravity.stderr.log"

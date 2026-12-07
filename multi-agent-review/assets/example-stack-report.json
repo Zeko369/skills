@@ -95,12 +95,12 @@
     {
       "name": "Antigravity",
       "model": "gemini-4-neon",
-      "effort": "xhigh",
+      "effort": "high",
       "transport": "T3 Antigravity delegate_task",
       "status": "completed",
       "run_id": "task-demo-antigravity-r1",
       "round": "1",
-      "provenance": "Illustrative. Requested gemini-4-neon with thought_level xhigh.",
+      "provenance": "Illustrative. Requested gemini-4-neon with thought_level high.",
       "output": "Illustrative reviewer output.\nF-005 P2 TTL cleanup deletes in-flight rows"
     },
     {

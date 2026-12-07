@@ -33,10 +33,10 @@
     {
       "name": "Antigravity",
       "model": "gemini-4-neon",
-      "effort": "xhigh",
+      "effort": "high",
       "transport": "T3 Antigravity child task / agy CLI",
       "status": "not_run",
-      "provenance": "Requested preset only. The direct CLI selects gemini-4-neon-xhigh.",
+      "provenance": "Requested preset only. The direct CLI selects gemini-4-neon-high.",
       "limitations": "No execution evidence in this example."
     },
     {
