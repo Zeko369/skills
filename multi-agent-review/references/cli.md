@@ -24,7 +24,7 @@ Codex (stdin prompt, read-only sandbox, final response plus event log):
 
 ```sh
 codex exec --cd "$review_workspace" \
-  --model gpt-6.1-sol --config 'model_reasoning_effort="xhigh"' \
+  --model gpt-6.3-astra --config 'model_reasoning_effort="xhigh"' \
   --sandbox read-only --ephemeral --json \
   --output-last-message "$review_run/codex.txt" \
   - < "$review_run/brief.txt" \
@@ -36,7 +36,7 @@ For a document workspace that is not a Git repository, add the supported `--skip
 Claude Code (run with the process working directory set to `review_workspace`):
 
 ```sh
-claude -p --model claude-opus-5-5 --effort xhigh \
+claude -p --model claude-fable-5-2 --effort xhigh \
   --permission-mode plan --permission-prompts none \
   --no-session-persistence --output-format json \
   < "$review_run/brief.txt" \

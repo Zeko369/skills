@@ -13,8 +13,8 @@ Use these requested defaults. Check T3 and CLI capabilities each run to confirm 
 
 | Harness | Model | T3 option | CLI selection |
 | --- | --- | --- | --- |
-| Codex | `gpt-6.1-sol` | `reasoningEffort: xhigh` | `-m gpt-6.1-sol -c 'model_reasoning_effort="xhigh"'` |
-| Claude Code | `claude-opus-5-5` | `effort: xhigh` | `--model claude-opus-5-5 --effort xhigh` |
+| Codex | `gpt-6.3-astra` | `reasoningEffort: xhigh` | `-m gpt-6.3-astra -c 'model_reasoning_effort="xhigh"'` |
+| Claude Code | `claude-fable-5-2` | `effort: xhigh` | `--model claude-fable-5-2 --effort xhigh` |
 | Antigravity CLI | `gemini-4-neon` | `thought_level: high` | `agy --model gemini-4-neon-high` |
 | Grok Build | `grok-4.7` | Resolve from a Grok Build provider if present | `grok --model grok-4.7 --reasoning-effort xhigh` |
 

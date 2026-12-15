@@ -72,24 +72,24 @@
   "reviewers": [
     {
       "name": "Codex",
-      "model": "gpt-6.1-sol",
+      "model": "gpt-6.3-astra",
       "effort": "xhigh",
       "transport": "T3 delegate_task",
       "status": "completed",
       "run_id": "task-demo-codex-r1",
       "round": "1 + targeted round 2",
-      "provenance": "Illustrative. Requested gpt-6.1-sol at xhigh; a real report records whether runtime metadata confirmed it.",
+      "provenance": "Illustrative. Requested gpt-6.3-astra at xhigh; a real report records whether runtime metadata confirmed it.",
       "output": "Illustrative reviewer output.\nF-001 P0 non-atomic key check in PaymentsController#create\nF-004 P1 cached 5xx response replays\nF-005 P2 TTL cleanup deletes in-flight rows\nF-009 P3 400 without problem+json\nF-011 P2 migration locks payments (later rejected)"
     },
     {
       "name": "Claude Code",
-      "model": "claude-opus-5-5",
+      "model": "claude-fable-5-2",
       "effort": "xhigh",
       "transport": "T3 delegate_task",
       "status": "completed",
       "run_id": "task-demo-claude-r1",
       "round": "1 + targeted round 2",
-      "provenance": "Illustrative. Requested claude-opus-5-5 at xhigh through a separate T3 child, not a native subagent.",
+      "provenance": "Illustrative. Requested claude-fable-5-2 at xhigh through a separate T3 child, not a native subagent.",
       "output": "Illustrative reviewer output.\nF-001 P0 concurrent requests both reach the gateway\nF-002 P1 unique index omits merchant_id\nF-006 P2 retry exhaustion has no alert\nF-008 P2 runbook suggests manual deletes\nRound 2: disputes F-004 (ensure block releases 5xx rows)"
     },
     {
