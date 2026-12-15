@@ -33,17 +33,17 @@ codex exec --cd "$review_workspace" \
 
 For a document workspace that is not a Git repository, add the supported `--skip-git-repo-check` deliberately. `codex review` exists, but `exec` makes the shared brief and output capture explicit for code and document reviews alike. Keep user configuration/rules unless a specific isolated test requires otherwise.
 
-Claude Code (run with the process working directory set to `review_workspace`):
+Claude Code (run with the process working directory set to `review_workspace`). Set `claude_review_model` to `claude-fable-5-2` for the default reviewer, or to `claude-opus-5-5` if Fable at `xhigh` is unavailable on the selected account. If an attempted Fable run exits with a model-specific availability error, rerun with the Opus ID at `xhigh` and preserve the Fable logs. Select the model explicitly so each attempt and result can be attributed to its model.
 
 ```sh
-claude -p --model claude-fable-5-2 --effort xhigh \
+claude -p --model "$claude_review_model" --effort xhigh \
   --permission-mode plan --permission-prompts none \
   --no-session-persistence --output-format json \
   < "$review_run/brief.txt" \
-  > "$review_run/claude.result.json" 2> "$review_run/claude.stderr.log"
+  > "$review_run/$claude_review_model.result.json" 2> "$review_run/$claude_review_model.stderr.log"
 ```
 
-Keep the explicit review task in stdin; plan mode does not mean the desired output is an implementation plan. Do not add a fallback model. If tools are denied, record which evidence could not be collected. The final result is wrapped in CLI JSON; inspect `is_error` and the returned result rather than treating exit zero alone as success.
+Keep the explicit request for review findings in stdin when using plan mode. If tools are denied, record which evidence could not be collected. Inspect `is_error` and the returned result in the CLI JSON alongside the process exit status.
 
 ### Antigravity CLI
 

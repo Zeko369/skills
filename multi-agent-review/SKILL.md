@@ -14,11 +14,13 @@ Use these requested defaults. Check T3 and CLI capabilities each run to confirm 
 | Harness | Model | T3 option | CLI selection |
 | --- | --- | --- | --- |
 | Codex | `gpt-6.3-astra` | `reasoningEffort: xhigh` | `-m gpt-6.3-astra -c 'model_reasoning_effort="xhigh"'` |
-| Claude Code | `claude-fable-5-2` | `effort: xhigh` | `--model claude-fable-5-2 --effort xhigh` |
+| Claude Code | `claude-fable-5-2`, then `claude-opus-5-5` if unavailable | `effort: xhigh` | `--model MODEL --effort xhigh` |
 | Antigravity CLI | `gemini-4-neon` | `thought_level: high` | `agy --model gemini-4-neon-high` |
 | Grok Build | `grok-4.7` | Resolve from a Grok Build provider if present | `grok --model grok-4.7 --reasoning-effort xhigh` |
 
 Select providers by harness as well as model. Use Antigravity for Gemini 4 Neon and Grok Build for Grok 4.7, even when Cursor lists those same models. Never silently replace a requested harness or model, reduce its effort, or enable a paid fast tier. Honor explicit user changes to this team. If a requested reviewer is unavailable, continue the available work, record the gap, and ask about alternatives only if needed.
+
+For the default Claude Code reviewer, prefer Fable 5.2 at `xhigh`. Use Opus 5.5 at the same effort when the selected Claude Code account cannot run Fable at `xhigh`, as shown by its current catalog or an error specific to Fable's availability, access, or effort. If a Fable run was attempted, confirm it is inactive before starting Opus. Give Opus the same snapshot and brief within the same reviewer round and budget. If both presets are unavailable, record a Claude Code coverage gap. Record the fallback reason and the Opus run's provenance in the existing Claude Code reviewer entry. Apply an explicit user model selection as requested.
 
 ## Establish one review target
 

@@ -42,7 +42,7 @@ Existing links immediately point at updated files. Rerunning installation adds n
 
 Independent reviews by Codex, Claude Code, Antigravity, and Grok Build, reconciled into a standalone HTML report. The skill uses T3 delegation for matching providers and the installed CLI for a harness without a T3 route.
 
-The defaults are GPT-6.3 Astra in Codex, Claude Fable 5.2 in Claude Code, and Grok 4.7 in Grok Build at `xhigh`, plus Gemini 4 Neon in Antigravity at `high`. The skill checks the live catalogs before each run and records coverage gaps when a preset is unavailable.
+The defaults are GPT-6.3 Astra in Codex, Claude Fable 5.2 in Claude Code, and Grok 4.7 in Grok Build at `xhigh`, plus Gemini 4 Neon in Antigravity at `high`. When Fable 5.2 is unavailable, the default Claude Code reviewer uses Claude Opus 5.5 at `xhigh` if available. The skill checks the live catalogs and records the model used and any coverage gaps.
 
 Invoke `$multi-agent-review` in Codex or `/multi-agent-review` in Claude Code/Cursor, or ask the agent to use the skill to review a PR, branch, working tree, plan, or document. Reviewers do not implement fixes or publish comments unless separately requested.
 
